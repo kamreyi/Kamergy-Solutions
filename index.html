@@ -1,0 +1,843 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamergy Solutions - Digital Business Consultancy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+   body { font-family: 'Inter', sans-serif; }
+        .hero-bg { 
+            background-image: url('images/F470F6F5-784B-4C2B-9E12-B67C0BC58BA5_1_201_a.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .resources-bg { 
+            background-image: url('images/image 7.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+        .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .nav-link { transition: color 0.3s ease; }
+        .nav-link:hover { color: #e53935; }
+        .bg-red-gradient { background: linear-gradient(135deg, #e53935 0%, #d32f2f 100%); }
+        .social-icon { 
+            transition: all 0.3s ease; 
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .social-icon:hover { 
+            transform: translateY(-3px);
+        }
+        .instagram:hover { background-color: #E1306C; color: white; }
+        .tiktok:hover { background-color: #000000; color: white; }
+        .facebook:hover { background-color: #1877F2; color: white; }
+        .whatsapp:hover { background-color: #25D366; color: white; }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 10px;
+            position: relative;
+            padding: 30px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-800">Kamergy Solutions</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#services" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#resources" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Resources</a>
+                        <a href="#why-us" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Why Us</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-red-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-red-600">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-red-600">About</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-red-600">Services</a>
+                <a href="#resources" class="block px-3 py-2 text-gray-700 hover:text-red-600">Resources</a>
+                <a href="#why-us" class="block px-3 py-2 text-gray-700 hover:text-red-600">Why Us</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-red-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center fade-in bg-black bg-opacity-60 p-8 rounded-xl">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Grow Your Business with Kamergy Solutions
+                </h1>
+                <p class="text-xl md:text-2xl text-white opacity-90 mb-8 max-w-3xl mx-auto">
+                    Practical strategies, resources, and consulting for startups, small businesses, and personal brands.
+                </p>
+                <button onclick="scrollToSection('contact')" class="bg-red-gradient text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                    Book a Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Kamergy Solutions</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    At Kamergy Solutions, we empower entrepreneurs small business owners and personal brands to turn ideas into thriving ventures.
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Our mission is simple: to provide practical, results-driven business support that helps you grow with confidence. From startup business solutions, strategic planning, customer service enhancement, and websites, media kits, we offer tailored services designed to meet your unique business needs.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        What sets us apart is our hands-on approach — every consultation comes with an actionable insights, giving you clarity and a roadmap to move forward. Whether you're starting fresh or scaling your business, Kamergy Solutions is here to guide you every step of the way.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">100+</div>
+                            <div class="text-gray-600">Clients Served</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">5+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Our Values</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Clarity</h4>
+                                <p class="text-gray-600">We provide clear, actionable guidance to help you make informed decisions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Growth</h4>
+                                <p class="text-gray-600">We focus on sustainable growth strategies that build long-term success.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Support</h4>
+                                <p class="text-gray-600">We're able to provide ongoing support and resources for your journey.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Comprehensive business solutions tailored to meet your specific needs and growth goals.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Business Plan Formulation</h3>
+                    <p class="text-gray-600 mb-6">Comprehensive business planning and startup consulting to set your venture up for success.</p>
+                    <button onclick="showServiceDetails('business-plan')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Supplier Research</h3>
+                    <p class="text-gray-600 mb-6">Industry resource research and supplier identification to optimize your operations.</p>
+                    <button onclick="showServiceDetails('supplier-research')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h2m2 4h6m-6 4h6m-6-8v8m0 0v8a2 2 0 002 2h6a2 2 0 002-2V8a2 2 0 00-2-2H9a2 2 0 00-2 2v8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Customer Service Enhancement</h3>
+                    <p class="text-gray-600 mb-6">Strategies to improve customer experience and build lasting client relationships.</p>
+                    <button onclick="showServiceDetails('customer-service')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h4l-4-4h-4l4-4M3 11h18M4 16h16M4 8h16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Personal Brand Support</h3>
+                    <p class="text-gray-600 mb-6">Influencer media kits and personal brand web development to help you stand out.</p>
+                    <button onclick="showServiceDetails('personal-brand')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Digital Resources</h3>
+                    <p class="text-gray-600 mb-6">Templates, tools, and digital assets including business plans, rate cards, websites and more.</p>
+                    <button onclick="showServiceDetails('digital-resources')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+                <div class="card-hover bg-white p-8 rounded-xl shadow-md">
+                    <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Strategy Consulting</h3>
+                    <p class="text-gray-600 mb-6">Customized business strategy and growth planning for your unique situation.</p>
+                    <button onclick="showServiceDetails('strategy-consulting')" class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Learn More →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-20 resources-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Resources Library</h2>
+                <p class="text-xl text-white opacity-90 max-w-2xl mx-auto">
+                    Access valuable tools and templates to support your business journey.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-black bg-opacity-60 p-8 rounded-xl">
+                    <h3 class="text-2xl font-semibold text-white mb-6">Free Resources</h3>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">Supplier List</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">Business Guide</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">10 Things to Do Before Starting a Business</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">5 Things You Should Have in Your Business and Why</span>
+                        </li>
+                    </ul>
+                    <a href="mailto:info@kamergysolutions.com?subject=Request for Free Resources" class="inline-block bg-red-gradient text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                        Request Resources
+                    </a>
+                </div>
+                <div class="bg-black bg-opacity-60 p-8 rounded-xl">
+                    <h3 class="text-2xl font-semibold text-white mb-6">Affordable Resources</h3>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">Business Plan template</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">Consulting Services</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">Essential business contracts and template bundle</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <span class="text-white">10 Ways to Improve Your Customer Service Offerings</span>
+                        </li>
+                    </ul>
+                    <a href="mailto:info@kamergysolutions.com?subject=Request for Premium Package" class="inline-block bg-red-gradient text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                        Request Package
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Why Choose Kamergy Solutions?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    We focus on practical, actionable solutions that work for real businesses.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Personalized Solutions</h3>
+                    <p class="text-gray-600">We tailor our approach to your specific business needs and goals.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Beginner-Friendly</h3>
+                    <p class="text-gray-600">We make business concepts easy to understand and implement.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0l-8-8m8 8l-8 8m0 0H6m0 0l8 8m-8-8v10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Practical Strategies</h3>
+                    <p class="text-gray-600">We focus on actionable steps that deliver real results for your business.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Affordable Entry</h3>
+                    <p class="text-gray-600">We offer accessible pricing options so you can get started without breaking the bank.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Client Success Stories</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Hear from entrepreneurs who have grown their businesses with our support.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Sarah Nkosi</h4>
+                            <p class="text-gray-600">Founder,Nkosi Catering</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Kamergy Solutions helped me create a solid business plan that i used to apply for funding. Their guidance was invaluable in turning my idea into a successful venture."</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Tshepo Moreriane</h4>
+                            <p class="text-gray-600">Project Manager, Draxler Holdings PTY, Ltd</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"The supplier research they provided saved me months of work and helped me establish strong partnerships that are still benefiting my business today. They also assisted m"</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Khensani Sias</h4>
+                            <p class="text-gray-600">Influencer & Content Creator</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Their media kit template and branding advice helped me apply for major brand partnerships. They truly understands what it takes to build a personal brand."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Subscription Section -->
+    <section class="py-16 bg-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Stay Updated with Kamergy Solutions</h2>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                    Subscribe to our newsletter for business tips, resources, and exclusive offers.
+                </p>
+            </div>
+            <div class="max-w-md mx-auto">
+                <form id="subscribe-form" class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" id="email-subscribe" name="email" required placeholder="Enter your email address" class="flex-grow px-4 py-3 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                    <button type="submit" class="bg-red-gradient text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                        Subscribe
+                    </button>
+                </form>
+                <div id="subscribe-message" class="mt-4 text-center hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Ready to grow your business?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Let's discuss how we can help you achieve your goals.
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-6">Get in Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Phone</h4>
+                                    <p class="text-gray-600">+27 81 654 2812</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0l4.244-4.243a8 8 0 1111.314 0l-4.244 4.243a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Email</h4>
+                                    <p class="text-gray-600">kamergysolutions@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Location</h4>
+                                    <p class="text-gray-600">Pretoria, South Africa</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V7.414A2 2 0 0018 5.414V4a2 2 0 00-2-2H8a2 2 0 00-2 2v1.414A2 2 0 006 7.414V16a2 2 0 002 2h.01M12 18v-4m0 4v4m0-4h-4m4 0h4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">WhatsApp</h4>
+                                    <p class="text-gray-600">+27 81 654 2812</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media Buttons -->
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-4">Connect with us:</h4>
+                            <div class="flex justify-center space-x-4">
+                                <a href="https://wa.me/27816542812" target="_blank" class="social-icon whatsapp text-gray-300 hover:text-white transition duration-300">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="https://www.instagram.com/kamergy_solutions?igsh=ODhhYWJpaTFtNXhl" target="_blank" class="social-icon instagram text-gray-300 hover:text-white transition duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://www.tiktok.com/@kamergysolutions?_t=ZM-8zc9FKkZjaH&_r=1" target="_blank" class="social-icon tiktok text-gray-300 hover:text-white transition duration-300">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="https://m.facebook.com/profile.php?id=61550863484249" target="_blank" class="social-icon facebook text-gray-300 hover:text-white transition duration-300">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form id="contact-form" class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-red-gradient text-white py-3 px-6 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                            Book Your Consultation Today
+                        </button>
+                        <div id="form-message" class="mt-4 text-center hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">Kamergy Solutions</h3>
+                    <p class="text-gray-300 mb-4">
+                        Empowering entrepreneurs and small businesses to turn ideas into thriving ventures through practical, results-driven support.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://wa.me/27816542812" target="_blank" class="social-icon whatsapp text-gray-300 hover:text-white transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/kamergy_solutions?igsh=ODhhYWJpaTFtNXhl" target="_blank" class="social-icon instagram text-gray-300 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@kamergysolutions?_t=ZM-8zc9FKkZjaH&_r=1" target="_blank" class="social-icon tiktok text-gray-300 hover:text-white transition duration-300">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://m.facebook.com/profile.php?id=61550863484249" target="_blank" class="social-icon facebook text-gray-300 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">About</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition duration-300">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Book Consultation</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Download Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2025 Kamergy Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Detail Modals -->
+    <div id="business-plan-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Business Plan Formulation</h3>
+            <p class="text-gray-600 mb-4">Our comprehensive business planning services help you create a clear roadmap for success. We work with you to develop strategic plans that align with your vision and goals.</p>
+            <p class="text-gray-600 mb-4">What we offer:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Business planning</li>
+                <li>Market analysis and research</li>
+                <li>Financial forecasting</li>
+                <li>Risk assessment</li>
+                <li>Implementation strategies</li>
+            </ul>
+            <p class="text-gray-600">Whether you're starting a new venture or looking to expand an existing business, our expert team will guide you through every step of the planning process.</p>
+        </div>
+    </div>
+
+    <div id="supplier-research-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Supplier Research</h3>
+            <p class="text-gray-600 mb-4">Our supplier research services are designed to help you identify reliable suppliers and optimize your supply chain. We provide comprehensive research to find the best partners for your business.</p>
+            <p class="text-gray-600 mb-4">Our services include:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Industry supplier identification</li>
+                <li>Supplier evaluation and vetting</li>
+                <li>Cost comparison analysis</li>
+                <li>Quality assurance research</li>
+                <li>Logistics and delivery assessment</li>
+            </ul>
+            <p class="text-gray-600">With our expertise, you can make informed decisions about your suppliers and build strong, reliable partnerships.</p>
+        </div>
+    </div>
+
+    <div id="customer-service-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Customer Service Enhancement</h3>
+            <p class="text-gray-600 mb-4">Our customer service enhancement services are designed to improve your client relationships and increase customer satisfaction. We develop strategies that help you deliver exceptional service and customer confict resolution.</p>
+            <p class="text-gray-600 mb-4">Our services include:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Customer experience evaluation</li>
+                <li>Service process optimization</li>
+                <li>Feedback system implementation</li>
+                <li>Customer retention strategies</li>
+            </ul>
+            <p class="text-gray-600">We help you create a customer-centric culture that drives loyalty and business growth.</p>
+        </div>
+    </div>
+
+    <div id="personal-brand-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Personal Brand Support</h3>
+            <p class="text-gray-600 mb-4">Our personal brand support services help influencers and professionals build a strong, authentic personal brand presence. We provide the tools and strategies you need to stand out in your field.</p>
+            <p class="text-gray-600 mb-4">Our services include:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Media kit creation</li>
+                <li>Brand web development</li>
+                <li>Content strategy planning</li>
+                <li>Social media optimization</li>
+                <li>Brand positioning guidance</li>
+            </ul>
+            <p class="text-gray-600">Whether you're just starting out or looking to elevate your existing brand, we'll support you with compelling strategies that attracts opportunities.</p>
+        </div>
+    </div>
+
+    <div id="digital-resources-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Digital Resources</h3>
+            <p class="text-gray-600 mb-4">Our digital resources provide you with the templates and tools you need to run your business effectively. We offer a range of resources designed to save you time and improve your operations.</p>
+            <p class="text-gray-600 mb-4">Our resources include:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Website development</li>
+                <li>Business plan templates</li>
+                <li>Rate card templates</li>
+                <li>Financial tracking spreadsheets</li>
+                <li>Client onboarding documents</li>
+            </ul>
+            <p class="text-gray-600">All our resources are designed to be easily customizable for your specific business needs.</p>
+        </div>
+    </div>
+
+    <div id="strategy-consulting-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Strategy Consulting</h3>
+            <p class="text-gray-600 mb-4">Our strategy consulting services provide you with customized business strategies tailored to your unique situation. We work closely with you to develop actionable plans that drive growth.</p>
+            <p class="text-gray-600 mb-4">Our consulting services include:</p>
+            <ul class="list-disc pl-6 mb-4 text-gray-600">
+                <li>Business growth strategy</li>
+                <li>Market expansion planning</li>
+                <li>Operational efficiency improvement</li>
+                <li>Competitive analysis</li>
+            </ul>
+            <p class="text-gray-600">With our strategic guidance, you can make confident decisions that move your business forward.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Service Modal Functionality
+        function showServiceDetails(serviceId) {
+            const modal = document.getElementById(`${serviceId}-modal`);
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        // Close modal functionality
+        document.querySelectorAll('.close-modal').forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+                document.body.style.overflow = ''; // Restore scrolling
+            });
+        });
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                    document.body.style.overflow = ''; // Restore scrolling
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = ''; // Restore scrolling
+                    }
+                });
+            }
+        });
+
+        // Form submission handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            formMessage.textContent = 'Thank you for your message! We will get back to you soon.';
+            formMessage.className = 'text-green-600 font-semibold';
+            formMessage.classList.remove('hidden');
+            this.reset();
+        });
+
+        document.getElementById('subscribe-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email-subscribe').value;
+            const subscribeMessage = document.getElementById('subscribe-message');
+            subscribeMessage.textContent = `Thank you for subscribing with ${email}!`;
+            subscribeMessage.className = 'text-green-400 font-semibold';
+            subscribeMessage.classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+```§
